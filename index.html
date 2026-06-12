@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎮 Sistema de Jogos Educativos</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topo">
+    <div class="container header-flex">
+      <h1 class="logo">🎓 EduGames</h1>
+      <nav class="menu">
+        <button class="menu-btn active" data-view="home">Início</button>
+        <button class="menu-btn" data-view="games">Todos os Jogos</button>
+        <button class="menu-btn" data-view="add">Adicionar Jogo</button>
+        <button class="menu-btn" data-view="feedbacks">Feedbacks</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <h2>Bem-vindo! 🚀</h2>
+        <p>Jogue, aprenda e ganhe feedback dos seus jogos educativos favoritos.</p>
+      </div>
+
+      <h3 class="section-title">🔥 Mais Acessados</h3>
+      <div id="most-accessed" class="grid"></div>
+
+      <h3 class="section-title">⭐ Melhor Avaliados</h3>
+      <div id="top-rated" class="grid"></div>
+    </section>
+
+    <!-- TODOS OS JOGOS -->
+    <section id="view-games" class="view">
+      <h2 class="section-title">📚 Todos os Jogos</h2>
+
+      <div class="filters">
+        <input type="text" id="search" placeholder="🔎 Buscar jogo..." />
+        <select id="filter-materia">
+          <option value="">Todas as matérias</option>
+        </select>
+        <select id="filter-dificuldade">
+          <option value="">Todas as dificuldades</option>
+          <option value="Fácil">Fácil</option>
+          <option value="Médio">Médio</option>
+          <option value="Difícil">Difícil</option>
+        </select>
+      </div>
+
+      <div id="all-games" class="grid"></div>
+    </section>
+
+    <!-- ADICIONAR JOGO -->
+    <section id="view-add" class="view">
+      <h2 class="section-title">➕ Adicionar Novo Jogo</h2>
+      <form id="form-game" class="form-card">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome do jogo *</label>
+            <input type="text" id="nome" required />
+          </div>
+          <div class="form-group">
+            <label>Matéria *</label>
+            <select id="materia" required>
+              <option value="">Selecione...</option>
+              <option>Matemática</option>
+              <option>Português</option>
+              <option>Ciências</option>
+              <option>História</option>
+              <option>Geografia</option>
+              <option>Inglês</option>
+              <option>Programação</option>
+              <option>Artes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Dificuldade *</label>
+            <select id="dificuldade" required>
+              <option value="Fácil">Fácil</option>
+              <option value="Médio" selected>Médio</option>
+              <option value="Difícil">Difícil</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>URL do Jogo (link para abrir) *</label>
+            <input type="url" id="url" placeholder="https://..." required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Descrição *</label>
+          <textarea id="descricao" rows="3" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Capa do jogo (imagem)</label>
+          <input type="file" id="capa" accept="image/*" />
+          <div id="capa-preview" class="capa-preview"></div>
+        </div>
+
+        <button type="submit" class="btn-primary">💾 Salvar Jogo</button>
+      </form>
+    </section>
+
+    <!-- FEEDBACKS -->
+    <section id="view-feedbacks" class="view">
+      <h2 class="section-title">💬 Feedbacks dos Jogadores</h2>
+      <div id="feedbacks-list" class="feedbacks-list"></div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: Detalhes do Jogo -->
+  <div id="modal-game" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">×</button>
+      <img id="modal-capa" src="" alt="Capa" />
+      <h2 id="modal-nome"></h2>
+      <div class="modal-meta">
+        <span id="modal-materia" class="tag"></span>
+        <span id="modal-dificuldade" class="tag"></span>
+      </div>
+      <p id="modal-descricao"></p>
+
+      <div class="modal-stats">
+        <div><strong id="modal-acessos">0</strong><span>acessos</span></div>
+        <div><strong id="modal-rating">0.0</strong><span>⭐ avaliação</span></div>
+      </div>
+
+      <a id="modal-play" href="#" target="_blank" class="btn-primary btn-play">▶ Jogar Agora</a>
+
+      <hr />
+
+      <h3>💬 Deixe seu feedback</h3>
+      <form id="form-feedback" class="form-card">
+        <div class="form-group">
+          <label>Seu nome</label>
+          <input type="text" id="fb-nome" required />
+        </div>
+        <div class="form-group">
+          <label>Avaliação</label>
+          <div class="stars" id="fb-stars">
+            <span data-v="1">★</span>
+            <span data-v="2">★</span>
+            <span data-v="3">★</span>
+            <span data-v="4">★</span>
+            <span data-v="5">★</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Comentário</label>
+          <textarea id="fb-texto" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Enviar Feedback</button>
+      </form>
+
+      <h3>📝 Feedbacks deste jogo</h3>
+      <div id="modal-feedbacks" class="feedbacks-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/database.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
